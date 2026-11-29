@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101113">
+    <title>InstaFollow Analyzer</title>
+    <link rel="stylesheet" href="dashboard.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="InstaFollow Analyzer home">
+          <span class="brand-mark" aria-hidden="true">IF</span>
+          <span><strong>InstaFollow</strong><small>ANALYZER</small></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Analysis categories">
+          <button class="nav-item active" data-category="notFollowingBack" type="button">
+            <span class="nav-dot dot-coral"></span><span>Don't follow back</span><span class="nav-count" id="nav-count-notFollowingBack">—</span>
+          </button>
+          <button class="nav-item" data-category="mutual" type="button">
+            <span class="nav-dot dot-green"></span><span>Mutual followers</span><span class="nav-count" id="nav-count-mutual">—</span>
+          </button>
+          <button class="nav-item" data-category="fans" type="button">
+            <span class="nav-dot dot-blue"></span><span>Fans</span><span class="nav-count" id="nav-count-fans">—</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="privacy-note"><span class="privacy-icon" aria-hidden="true">⌑</span><span><strong>Your data stays yours</strong><small>Processed locally in this browser.</small></span></div>
+          <div class="sidebar-version">INDEPENDENT · PRIVATE · LOCAL</div>
+        </div>
+      </aside>
+
+      <main id="top" class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark" aria-hidden="true">IF</span><strong>InstaFollow Analyzer</strong></div>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong>Follower analysis</strong></div>
+          <div class="topbar-actions">
+            <span class="local-badge"><span></span>LOCAL DATA</span>
+            <button class="button button-quiet" id="clear-data" type="button">Clear data</button>
+          </div>
+        </header>
+
+        <section class="page-heading" aria-labelledby="page-title">
+          <div>
+            <div class="eyebrow">INSTAGRAM · ACCOUNT OVERVIEW</div>
+            <h1 id="page-title">Follower analysis</h1>
+            <p class="page-subtitle">See how your following and followers compare, using your official Instagram export.</p>
+          </div>
+          <div class="heading-meta"><span class="meta-label">LAST ANALYSIS</span><strong id="last-analysis">Not analyzed yet</strong></div>
+        </section>
+
+        <section class="stats-grid" aria-label="Analysis totals">
+          <article class="stat-card stat-coral"><div class="stat-heading"><span>DON'T FOLLOW BACK</span><span class="stat-icon" aria-hidden="true">↗</span></div><div class="stat-value" id="stat-notFollowingBack">—</div><div class="stat-foot">You follow them · they don't follow you</div></article>
+          <article class="stat-card stat-green"><div class="stat-heading"><span>MUTUAL FOLLOWERS</span><span class="stat-icon" aria-hidden="true">↔</span></div><div class="stat-value" id="stat-mutual">—</div><div class="stat-foot">You follow each other</div></article>
+          <article class="stat-card stat-blue"><div class="stat-heading"><span>FANS</span><span class="stat-icon" aria-hidden="true">↙</span></div><div class="stat-value" id="stat-fans">—</div><div class="stat-foot">They follow you · you don't follow them</div></article>
+        </section>
+
+        <section class="panel results-panel" aria-labelledby="results-title">
+          <div class="panel-heading results-heading">
+            <div><div class="eyebrow">YOUR NETWORK</div><h2 id="results-title">Don't follow back</h2></div>
+            <div class="results-actions">
+              <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search usernames" autocomplete="off" aria-label="Search usernames"><kbd>Ctrl K</kbd></label>
+              <button class="button button-secondary" id="export-csv" type="button" disabled><span aria-hidden="true">↓</span> Export CSV</button>
+            </div>
+          </div>
+          <div class="category-tabs" role="tablist" aria-label="Follower categories">
+            <button class="category-tab active" role="tab" aria-selected="true" data-category="notFollowingBack" type="button">Don't follow back <span id="tab-count-notFollowingBack">—</span></button>
+            <button class="category-tab" role="tab" aria-selected="false" data-category="mutual" type="button">Mutual <span id="tab-count-mutual">—</span></button>
+            <button class="category-tab" role="tab" aria-selected="false" data-category="fans" type="button">Fans <span id="tab-count-fans">—</span></button>
+          </div>
+          <div class="table-head"><span>ACCOUNT</span><span>PROFILE</span></div>
+          <div id="results-list" class="results-list" aria-live="polite"></div>
+          <div class="list-footer"><span id="results-summary">Import your export to begin.</span><button class="button button-load" id="load-more" type="button" hidden>Show more</button></div>
+        </section>
+
+        <div class="lower-grid">
+          <section class="panel import-panel" aria-labelledby="import-title">
+            <div class="panel-heading"><div><div class="eyebrow">GET STARTED</div><h2 id="import-title">Import your data</h2></div><span class="panel-icon" aria-hidden="true">↑</span></div>
+            <p class="panel-copy">Choose the JSON files from your Instagram information download. They are read in this browser and are never uploaded.</p>
+            <div class="import-dropzone" id="dropzone">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <strong>Import Instagram JSON</strong>
+              <span>Select <code>followers_*.json</code> and <code>following.json</code></span>
+              <button class="button button-primary" id="choose-files" type="button">Choose files</button>
+              <input id="file-input" type="file" accept=".json,application/json" multiple hidden>
+            </div>
+            <div id="import-status" class="status-message" role="status" aria-live="polite">Select all follower parts and your following file for a complete comparison.</div>
+            <details class="instructions">
+              <summary>How to get your Instagram JSON files</summary>
+              <ol>
+                <li>In Instagram, open <strong>Accounts Center</strong> → <strong>Your information and permissions</strong>.</li>
+                <li>Choose <strong>Download your information</strong> (or <strong>Download or transfer information</strong>) and select your Instagram profile.</li>
+                <li>Request a download for followers and following, set the date range to <strong>All time</strong>, and choose <strong>JSON</strong> as the format.</li>
+                <li>When the download is ready, extract the ZIP and select every <code>followers_*.json</code> file plus <code>following.json</code> here.</li>
+              </ol>
+              <p>Instagram's menu labels can vary. The extension reads the export files only; it does not connect to Instagram.</p>
+            </details>
+          </section>
+
+          <section class="panel exclusions-panel" aria-labelledby="exclusions-title">
+            <div class="panel-heading"><div><div class="eyebrow">PERSONALIZE RESULTS</div><h2 id="exclusions-title">Excluded accounts</h2></div><span class="exclude-count" id="exclude-count">0</span></div>
+            <p class="panel-copy">Hide accounts from all result lists. Exclusions never change your imported follower data.</p>
+            <form id="exclude-form" class="exclude-form">
+              <label class="sr-only" for="exclude-input">Username to exclude</label>
+              <input id="exclude-input" type="text" maxlength="31" placeholder="Enter a username" autocomplete="off">
+              <button class="button button-secondary" type="submit">Add account</button>
+            </form>
+            <div id="exclude-error" class="field-error" role="status"></div>
+            <ul id="exclude-list" class="exclude-list"></ul>
+            <div id="exclude-empty" class="exclude-empty">No excluded accounts yet.</div>
+            <div class="classification-note"><span aria-hidden="true">ⓘ</span><span><strong>Influencer filtering unavailable</strong><br>Instagram's export does not include reliable verification or follower-count data, so accounts are not auto-classified.</span></div>
+          </section>
+        </div>
+
+        <footer class="footer-note"><span>Built for your own exported data</span><span>Analysis stays in this browser</span></footer>
+      </main>
+    </div>
+    <script src="core.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

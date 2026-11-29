@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "InstaFollow Analyzer",
+  "version": "1.0.0",
+  "description": "Compare Instagram followers from your official data export. All processing stays on your device.",
+  "minimum_chrome_version": "102",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open InstaFollow Analyzer"
+  }
+}
